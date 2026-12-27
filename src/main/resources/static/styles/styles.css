@@ -196,3 +196,5 @@ overflow: hidden; }
 .muted { color: var(--muted); }
 .right { text-align: right; }
 .row-gap-8 { display: flex; gap: 8px; flex-wrap: wrap; }
+
+[hidden] { display: none !important; }
