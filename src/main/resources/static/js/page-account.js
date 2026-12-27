@@ -6,12 +6,13 @@ import "../components/StatementLedger/StatementLedger.js";
 
 bootShell();
 
-const num    = new URLSearchParams(location.search).get("account") || "ACC1001";
+let num = new URLSearchParams(location.search).get("account");
 const ledger = document.getElementById("ledger");
 const minCard = document.getElementById("acc-min");
 
 async function load() {
   try {
+	num = num || (await api.accounts.list())[0]?.accountNumber;
     const [acc, txs] = await Promise.all([
       api.accounts.get(num),
       api.accounts.transactions(num),
