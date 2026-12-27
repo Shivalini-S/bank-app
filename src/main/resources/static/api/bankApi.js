@@ -20,7 +20,7 @@ export class ApiError extends Error {
 function validateAmount(amount) {
   if (typeof amount !== "number" || !isFinite(amount) || amount <= 0)
     throw new ApiError("INVALID_AMOUNT", "Amount must be positive", "amount", 400);
-  if (Math.round(amount * 100) !== amount * 100)
+  if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6)
     throw new ApiError("INVALID_AMOUNT", "Amount can have at most 2 decimal places", "amount", 400);
 }
 
