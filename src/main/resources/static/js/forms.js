@@ -18,7 +18,7 @@ const rules = {
     if (v === "" || v == null) return "Amount is required.";
     const n = Number(v);
     if (!isFinite(n) || n <= 0) return "Amount must be greater than 0.";
-    if (Math.round(n * 100) !== n * 100) return "At most 2 decimal places.";
+   if (Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) return "At most 2 decimal places.";
     return null;
   },
   accountNumber: v => {
