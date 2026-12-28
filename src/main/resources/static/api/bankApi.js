@@ -1,7 +1,6 @@
 import MOCK_DB from "../js/fixtures.js";
 const saved = localStorage.getItem("MOCK_DB");
 if (saved) Object.assign(MOCK_DB, JSON.parse(saved));
-
 const API_MODE = new URLSearchParams(location.search).get("mode")
               || localStorage.getItem("API_MODE")
               || "mock";
@@ -206,7 +205,7 @@ function request(method, path, body, headers) {
     ? Promise.resolve().then(() => mockRequest(method, path, body, headers))
     : httpRequest(method, path, body, headers);
   return promise.then(r => {
-	  if (API_MODE === "mock" && method === "POST") localStorage.setItem("MOCK_DB", JSON.stringify(MOCK_DB));
+	if (API_MODE === "mock" && method === "POST") localStorage.setItem("MOCK_DB", JSON.stringify(MOCK_DB));
     if (debug) console.log(`[api:${API_MODE}] ← ${method} ${path}`, r);
     return r;
   });

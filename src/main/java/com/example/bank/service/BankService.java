@@ -7,6 +7,7 @@ import com.example.bank.service.*;
 import com.example.bank.config.*;
 import com.example.bank.ui.*;
 import java.util.stream.*;
+@org.springframework.stereotype.Service
 public class BankService {
   private final AccountRepository repo;
   public BankService(AccountRepository r){ repo=r; }
@@ -31,4 +32,14 @@ public class BankService {
   public List<String> topCustomers(int n){
     return all().stream().collect(Collectors.groupingBy(a->a.getOwner().id()+" "+a.getOwner().name(), Collectors.reducing(BigDecimal.ZERO, Account::getBalance, BigDecimal::add)))
       .entrySet().stream().sorted((a,b)->b.getValue().compareTo(a.getValue())).limit(n).map(e->e.getKey()+" : "+e.getValue()).toList(); }
+
+  // Phase 8 additions (used by the REST controllers)
+  public Account getAccount(String n){ return get(n); }
+  public void applyInterest(String n){ Account a=get(n);
+    if (a instanceof SavingsAccount s) { s.applyInterest(); repo.save(s); }
+    else throw new IllegalArgumentException("Interest applies only to savings accounts"); }
+  public Map<AccountType,BigDecimal> depositsByType(){
+    return all().stream().collect(Collectors.groupingBy(Account::getType, Collectors.flatMapping(
+      a->a.getHistory().stream().filter(t->t.type==TransactionType.DEPOSIT).map(t->t.amount),
+      Collectors.reducing(BigDecimal.ZERO, BigDecimal::add)))); }
 }
