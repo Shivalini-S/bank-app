@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-@Component("db")
+@Component("dbHealthIndicator")
 public class DatabaseHealthIndicator implements HealthIndicator {
 
     @Value("${bank.repository:jdbc}")
